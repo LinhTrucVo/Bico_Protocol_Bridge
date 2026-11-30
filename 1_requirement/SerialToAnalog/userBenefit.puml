@@ -40,12 +40,12 @@ package "User Benefits" {
 
 note right of Feature
   **Key Features:**
-  * Raw ADC value reading via serial
-  * Configurable sampling rate
-  * Configurable resolution (8/10/12/16-bit)
-  * Multi-channel analog input
-  * Threshold monitoring
-  * Non-volatile configuration
+  * Raw ADC reading & full-scale mV query
+  * Sampling rate (1 SPS - 10 kSPS baseline)
+  * Configurable resolution (8/10/12-bit)
+  * Multi-channel input & averaging
+  * Threshold trigger with hysteresis
+  * Config read-back, NVM & factory reset
 end note
 
 @enduml

@@ -40,11 +40,11 @@ package "User Benefits" {
 
 note right of Feature
   **Key Features:**
-  * SPI data read/write via serial
-  * Configurable SPI mode (0-3)
-  * Configurable clock speed
-  * Chip select management
-  * Non-volatile configuration
+  * 4-wire SPI read/write & full-duplex via serial
+  * Configurable SPI mode (0-3) & bit order
+  * Configurable clock speed (100 kHz - 10 MHz)
+  * Multi-CS line selection & polarity control
+  * Config read-back, NVM persistence & reset
 end note
 
 @enduml

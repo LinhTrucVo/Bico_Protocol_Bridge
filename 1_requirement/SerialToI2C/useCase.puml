@@ -4,10 +4,16 @@ actor User
 participant "Serial-I2C\nBridge Board" as Bridge
 participant "I2C Target\nDevice" as Target
 
-== I2C Configuration Use Case ==
-User -> Bridge: Send serial request:\nConfigure I2C (address, speed)
-Bridge -> Bridge: Save configuration\nto non-volatile storage
+== I2C Configuration, Scan & Recovery Use Case ==
+User -> Bridge: Send serial request:\nConfigure I2C (speed, addressing mode, role)
+Bridge -> Bridge: Save configuration\nto non-volatile storage (optional)
 Bridge --> User: Serial response:\nConfiguration successful
+User -> Bridge: Send serial request:\nScan I2C bus (0x08..0x77)
+Bridge -> Target: Probe 7-bit addresses
+Target --> Bridge: ACK from present devices
+Bridge --> User: Serial response:\nList of detected addresses
+User -> Bridge: Send serial request:\nQuery config / Bus recovery / Factory reset
+Bridge --> User: Serial response:\nActive config & capabilities / Recovery OK
 
 == I2C Write Use Case ==
 User -> Bridge: Send serial request:\nWrite data to I2C device (addr, reg, data)

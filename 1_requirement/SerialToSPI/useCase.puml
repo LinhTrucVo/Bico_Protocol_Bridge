@@ -4,20 +4,22 @@ actor User
 participant "Serial-SPI\nBridge Board" as Bridge
 participant "SPI Target\nDevice" as Target
 
-== SPI Configuration Use Case ==
-User -> Bridge: Send serial request:\nConfigure SPI (mode, clock, CS)
-Bridge -> Bridge: Save configuration\nto non-volatile storage
-Bridge --> User: Serial response:\nConfiguration successful
+== SPI Configuration & Query Use Case ==
+User -> Bridge: Send serial request:\nConfigure SPI (mode, clock, bit order, CS polarity)
+Bridge -> Bridge: Save configuration\nto non-volatile storage (optional)
+Bridge --> User: Serial response:\nOK + actual achieved clock speed
+User -> Bridge: Send serial request:\nQuery SPI config / Factory reset
+Bridge --> User: Serial response:\nActive config & supported CS count / Reset OK
 
-== SPI Write Use Case ==
-User -> Bridge: Send serial request:\nWrite data to SPI device
-Bridge -> Target: SPI transfer (MOSI)\nwith configured parameters
+== SPI Write / Full-Duplex Use Case ==
+User -> Bridge: Send serial request:\nTransfer data to SPI device (cs_id, tx_data)
+Bridge -> Target: Assert selected CS + SPI transfer (MOSI)\nwith configured parameters
 Target --> Bridge: SPI response (MISO)
-Bridge --> User: Serial response:\nWrite successful
+Bridge --> User: Serial response:\nTransfer OK + MISO bytes
 
 == SPI Read Use Case ==
-User -> Bridge: Send serial request:\nRead data from SPI device
-Bridge -> Target: SPI transfer (clock + CS)
+User -> Bridge: Send serial request:\nRead data from SPI device (cs_id, length)
+Bridge -> Target: Assert selected CS + SPI clock
 Target --> Bridge: SPI data (MISO)
 Bridge --> User: Serial response:\nRead data bytes
 

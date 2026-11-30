@@ -40,11 +40,11 @@ package "User Benefits" {
 
 note right of Feature
   **Key Features:**
-  • Digital pin read/write
-  • PWM output generation
-  • Configurable frequency & duty cycle
-  • Non-volatile configuration
-  • Real-time control
+  • Digital pin read, write & toggle
+  • Input edge events with debounce
+  • PWM output (10 Hz - 50 kHz, 0-100%)
+  • Glitch-free initial output level
+  • Config read-back, NVM & factory reset
 end note
 
 note right of User

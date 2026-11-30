@@ -40,11 +40,11 @@ package "User Benefits" {
 
 note right of Feature
   **Key Features:**
-  * I2C data read/write via serial
-  * Configurable slave address
-  * Configurable bus speed (100k/400k)
-  * Multi-device addressing
-  * Non-volatile configuration
+  * I2C read/write & repeated-START via serial
+  * Standard (100 kHz) & Fast (400 kHz) baseline
+  * Bus scan (device discovery) & bus recovery
+  * 7-bit addressing (optional 10-bit & 1 MHz)
+  * Config read-back, NVM persistence & reset
 end note
 
 @enduml
