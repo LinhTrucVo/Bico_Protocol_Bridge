@@ -1,0 +1,43 @@
+@startuml configServiceSequenceDiagram
+autonumber
+skinparam sequenceMessageAlign center
+
+participant "Caller\n(application)" as APP
+participant "configService" as CFGS
+participant "storageService" as STOS
+participant "IO driver HAL\n(ioDriverPorting.h)" as IOP
+
+== Startup ==
+APP -> CFGS : ConfigService_init()
+loop each parameter
+  CFGS -> STOS : StorageService_readData(key, &data)
+  STOS --> CFGS : status, data
+  alt status OK and data in range
+    CFGS -> CFGS : paramValue[id] = data
+  else
+    CFGS -> CFGS : paramValue[id] = default
+  end
+end
+CFGS -> IOP : IoPort_setDirection(BPB_CFG_SRV_CHANNEL_PIN, channel mode)
+IOP --> CFGS : true / false
+CFGS --> APP : BPB_CFG_SRV_E_OK / BPB_CFG_SRV_E_NOT_OK
+
+== Set parameter ==
+APP -> CFGS : ConfigService_setParameter(id, value)
+alt id unknown or value out of range
+  CFGS --> APP : BPB_CFG_SRV_E_INVALID_PARAM
+else valid
+  CFGS -> STOS : StorageService_writeData(key, value)
+  STOS --> CFGS : status
+  alt status OK
+    CFGS -> CFGS : paramValue[id] = value
+    CFGS --> APP : BPB_CFG_SRV_E_OK
+  else
+    CFGS --> APP : BPB_CFG_SRV_E_NOT_OK
+  end
+end
+
+== Get parameter ==
+APP -> CFGS : ConfigService_getParameter(id, &value)
+CFGS --> APP : BPB_CFG_SRV_E_OK, value = paramValue[id]
+@enduml

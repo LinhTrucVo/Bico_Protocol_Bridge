@@ -43,7 +43,7 @@ Track every step with the todo list. Create the branch `ticket/<ticket id>` at s
 6. **G5:** INTEGRATOR builds and runs the integration tests, then the full `docGen.sh` and `unitTestBuild.sh`. You review the report: all tests pass, coverage >= 90 %, no new Sphinx-Needs warnings. Coordinate fixes as in G4. Commit `G5 <ticket id>: integrated`.
 7. Report to the user (below) and ask whether to delete the ticket.
 
-SWE.6 is blocked (no HIL environment); do not start it.
+SWE.6 (no HIL environment yet): do not start it unless the user asks; its test cases are executed by a human.
 
 ## Change detection
 

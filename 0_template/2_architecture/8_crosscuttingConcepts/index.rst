@@ -59,10 +59,10 @@ Common error-handling strategy: how errors are detected, reported, and which rea
 
 Example:
 
-- Every interface returns a status ``BPB_E_OK``, ``BPB_E_NOT_OK``, ``BPB_E_BUSY`` or ``BPB_E_TIMEOUT``,
-  the caller always checks it.
+- Every interface returns the status type of its component, ``<Comp>_Status_t``, with the values
+  ``BPB_<COMP>_E_OK``, ``BPB_<COMP>_E_NOT_OK`` and the component specific errors,
+  e.g. ``BPB_CFG_SRV_E_INVALID_PARAM``. The caller always checks it.
 - An error is handled in the layer that can react to it, otherwise it is returned to the layer above.
-- Errors are reported once with ``DiagnosticService_reportEvent(id)``, by the layer that detects them.
 
 ..  list-table::
    :header-rows: 1

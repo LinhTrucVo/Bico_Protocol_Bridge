@@ -7,16 +7,17 @@ description: Use when the user asks for software qualification tests in 4_2_qual
 
 Read `AGENTS.md` first.
 
-## Status: blocked
+## Status: manual execution
 
-The HIL (hardware-in-the-loop) environment is not prepared yet, so qualification tests cannot be executed.
+The HIL (hardware-in-the-loop) environment and its test scripts are not available yet. Qualification tests are test cases written in `.rst`; a human executes them and records the result.
 
-- Do not write qualification test specifications, test code or `sw_qualification_test` needs.
-- Tell the user that SWE.6 is blocked until the HIL environment exists, and stop.
-- The warning `swe1_requirement_without_verification` in the documentation build is expected while this step is blocked.
+- Do not write test code or scripts.
+- Never set `:verification_result:` to `passed`, `failed` or `blocked` and never fill an `Execution record`: only the human tester does. New and changed test cases are `not_run`.
+- Follow the template `0_template/4_2_qualificationTest/index.rst` (rules and execution steps are in its header comment).
 
-## Scope (for when the block is lifted)
+## Scope
 
 - Do not read or write `7_1_esp32_workspace` or any `7_x_*` hardware workspace.
 - Input: `1_requirement/<Feature>/index.rst` (`sw_req` and verification criteria).
-- Output: `4_2_qualificationTest/`, need type `sw_qualification_test` with `:verifies:` to `sw_req`, ID `SWQT_<FEATURE>_<NNN>`.
+- Output: `4_2_qualificationTest/index.rst`, need type `sw_qualification_test` with `:verifies:` to `sw_req`, ID `SWQT_<FEATURE>_<NNN>`. Every `sw_req` has at least one test case.
+- When a `sw_req` changes, set the `:verification_result:` of its test cases back to `not_run`.

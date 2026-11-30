@@ -5,11 +5,13 @@ hide empty members
 
 class "Config service" as CFGS <<component>> #LightBlue {
   .. provides ..
+  +ConfigService_init()
   +ConfigService_setParameter(id, value)
   +ConfigService_getParameter(id)
   .. requires ..
   -StorageService_readData(key)
   -StorageService_writeData(key, data)
+  -IoPort_setDirection(pin, direction)
 }
 
 legend right

@@ -139,6 +139,12 @@ Each row is an interface call from a scenario above.
      - set output command
      - <t> ms
      - 6.1.2
+   * - Config service
+     - Hardware-specific implementation 2
+     - ``IoPort_setDirection(pin, direction)``
+     - startup, parameters loaded
+     - <t> ms
+     - 6.3
    * - Application controller
      - IO service
      - ``IoService_setOutput(channel, level)``

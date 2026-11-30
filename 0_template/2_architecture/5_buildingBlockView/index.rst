@@ -140,10 +140,12 @@ Config service
 ^^^^^^^^^^^^^^
 ..  sw_arch:: Config service
    :id: SWARCH_CFG_SRV
-   :provides: ConfigService_setParameter(id, value), ConfigService_getParameter(id)
-   :requires: StorageService_readData(key), StorageService_writeData(key, data)
+   :provides: ConfigService_init(), ConfigService_setParameter(id, value), ConfigService_getParameter(id)
+   :requires: StorageService_readData(key), StorageService_writeData(key, data), IoPort_setDirection(pin, direction)
 
    Validates and holds the configuration parameters in RAM, stores them through the storage service.
+   At startup it sets the channel pin direction to the channel mode. Template example: it calls the IO driver
+   HAL (port) API directly, an exception to the layer rule, to show a HAL boundary in the integration test.
 
 ..  uml:: level3/bswPackage/servicePackage/configServiceInterface.puml
 
@@ -245,7 +247,7 @@ Hardware-specific implementation 2
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ..  sw_arch:: Hardware-specific implementation 2
    :id: SWARCH_HW_IMPL_2
-   :provides: HwImplementation2_readPin(pin), HwImplementation2_writePin(pin, level)
+   :provides: HwImplementation2_readPin(pin), HwImplementation2_writePin(pin, level), IoPort_setDirection(pin, direction)
    :requires: VendorSdk_vendorApi()
 
    Hardware-specific implementation of the pin HAL API.

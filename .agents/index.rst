@@ -29,7 +29,7 @@ Acronyms and terms
      - Hardware Abstraction Layer. Here: the port API ``<Drv>Port_*`` that each layer1 driver declares in ``3_inc/<drv>Porting.h``
        and each hardware workspace implements.
    * - HIL
-     - Hardware In the Loop. Test set-up with real hardware, needed for SWE.6 (not available yet).
+     - Hardware In the Loop. Test set-up with real hardware for SWE.6 (not available yet, test cases are executed by a human).
    * - MISRA C:2012
      - Coding guidelines of the Motor Industry Software Reliability Association for safe C code. Followed by CODER.
    * - BPB
@@ -85,7 +85,7 @@ Agent team
      - ``4_1_integrationTest/``
      - \- (reports build results to LEADER)
 
-SWE.6 is blocked until a HIL environment exists.
+SWE.6 has no HIL environment yet: its test cases are written in ``4_2_qualificationTest`` and executed by a human.
 
 Gates
 *****
@@ -208,7 +208,7 @@ Traceability
      - ``sw_qualification_test``
      - ``SWQT_``
      - ``verifies`` -> ``sw_req``
-     - ``aspice_swe6_qualification_test/instructions.md`` (blocked)
+     - ``aspice_swe6_qualification_test/instructions.md`` (manual execution)
 
 How to start
 ************

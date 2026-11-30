@@ -1,0 +1,51 @@
+@startuml configServiceStaticStructure
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+
+package "configService" #LightBlue {
+  class "configService.h" as IF <<interface>> {
+    +ConfigService_init() : ConfigService_Status_t
+    +ConfigService_setParameter(id, value) : ConfigService_Status_t
+    +ConfigService_getParameter(id, pValue) : ConfigService_Status_t
+  }
+
+  class "configServiceUnit.c" as UNIT {
+    -paramTable[BPB_CFG_SRV_PARAM_COUNT] : const ConfigService_ParamInfo_t
+    -paramValue[BPB_CFG_SRV_PARAM_COUNT] : uint32_t
+    -isInitialized : bool
+    -ConfigService_isValidId(id) : bool
+    -ConfigService_isInRange(id, value) : bool
+  }
+
+  class "ConfigService_ParamInfo_t" as INFO {
+    key : uint16_t
+    min : uint32_t
+    max : uint32_t
+    defaultValue : uint32_t
+  }
+
+  class "configServiceCfg.h" as CFG <<config>> {
+    BPB_CFG_SRV_<PARAMETER>_KEY
+    BPB_CFG_SRV_<PARAMETER>_MIN
+    BPB_CFG_SRV_<PARAMETER>_MAX
+    BPB_CFG_SRV_<PARAMETER>_DEFAULT
+    BPB_CFG_SRV_CHANNEL_PIN
+  }
+}
+
+class "storageService.h" as STO <<interface>> {
+  +StorageService_readData(key, pData)
+  +StorageService_writeData(key, data)
+}
+
+class "ioDriverPorting.h" as IOP <<interface>> {
+  +IoPort_setDirection(pin, direction)
+}
+
+UNIT ..|> IF : implements
+UNIT *-- INFO : paramTable
+UNIT ..> CFG : uses
+UNIT ..> STO : requires
+UNIT ..> IOP : requires
+@enduml

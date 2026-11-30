@@ -1,0 +1,13 @@
+@startuml configServiceStateMachine
+hide empty description
+
+[*] --> NotInitialized
+
+NotInitialized : set / get return BPB_CFG_SRV_E_NOT_INIT
+NotInitialized --> Ready : ConfigService_init()
+
+Ready : set validates, stores, updates RAM copy
+Ready : get returns RAM copy
+Ready --> Ready : ConfigService_setParameter()\nConfigService_getParameter()
+Ready --> Ready : ConfigService_init()\n[reload from storage]
+@enduml

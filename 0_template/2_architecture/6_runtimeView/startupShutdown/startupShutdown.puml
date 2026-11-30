@@ -6,6 +6,7 @@ hide empty description
 Off --> Init : power on
 Init : initialize HAL, drivers, services, applications
 Init : config service loads the parameters from storage
+Init : and sets the channel pin direction
 Init --> Running : ApplicationController_start()
 Init --> Error : initialization failed
 
