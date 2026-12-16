@@ -3,7 +3,7 @@ title Agent team and responsibilities
 
 actor "User" as USER
 
-rectangle "VS Code Chat (.github/agents)" {
+rectangle "Agent definitions (.agents/agentsConfig)" {
   agent "LEADER\n--\ncoordinates, gates, commits" as LEADER
   agent "ARCHITECT\n--\nSWE.1, SWE.2\n(incl. 1_swcReq)" as ARCHITECT
   agent "DESIGNER\n--\nSWE.3 design, SWE.4" as DESIGNER

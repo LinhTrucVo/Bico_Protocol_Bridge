@@ -33,6 +33,29 @@ The HAL and 3rd-party SW of level 3 are not in this folder:
 the HAL is implemented in the hardware workspace (``7_x_*_workspace``),
 3rd-party SW is in ``3_2_thirdPartiesSwComp`` and is not unit tested.
 
+The package and component folder names are not fixed by this page: they are the names of the packages and components
+that the software architect defines in chapter 5 of ``2_architecture``.
+
+HAL (Port) API
+**************
+Each component that accesses the hardware (the component directly above the HAL in chapter 5.3, e.g. a driver)
+declares its own HAL (port) API in ``3_inc/<drv>Porting.h``.
+It is the boundary of the hardware independent software:
+
+- The functions are named ``<Drv>Port_<action>()`` and use standard C types only, e.g. GPIO: init/configure, read, write, toggle.
+- The component calls only its own port API, never a vendor header, see chapter 2 Constraints.
+- The hardware workspace implements the declaration, the project does not write the implementation.
+- In the tests the port is replaced by a HAL fake (``6_test/gtest/fake`` of the component, ``4_1_integrationTest`` for the integration test).
+
+Registration
+************
+A new component is registered in two shared files:
+
+- the device build: ``3_1_swComp/bicoProtocolBridgeSwComp.cmake``,
+- the unit test build: ``5_buildEnviroment/unitTestBuild/CMakeLists.txt``, one entry for its ``6_test/gtest``.
+
+Its ``index.rst`` is added to the toctree of the parent package.
+
 Component Structure
 *******************
 ..  code-block:: text
@@ -49,7 +72,7 @@ Component Structure
     │   ├── <comp>StateMachine.puml   # wrapped in a sw_detail in <comp>Comp.rst
     │   └── <comp>SequenceDiagram.puml  # wrapped in a sw_detail in <comp>Comp.rst
     ├── 3_inc/
-    │   ├── <comp>.h                 # public API for the layer above
+    │   ├── <comp>.h                 # public API for the components above
     │   └── <drv>Porting.h           # HAL (port) API, for driver components only
     ├── 4_config/<comp>Cfg.h         # all macros: limits, defaults, feature switches
     ├── 5_src/<comp><Name>Unit.c, .h # implementation, one or more units
@@ -84,6 +107,9 @@ Names come from the component and interface names in chapter 5.3.
    * - Local function
      - ``static``, ``<Comp>_<action>()``
      - ``ConfigService_isInRange()``
+   * - HAL (port) function
+     - ``<Drv>Port_<action>()``, declared in ``3_inc/<drv>Porting.h``
+     - ``IoPort_setDirection()``
    * - Type
      - ``<Comp>_<Name>_t``
      - ``ConfigService_Status_t``

@@ -18,7 +18,7 @@ Software Qualification Test
 ..   1. Build the software, flash the target, connect the HIL set-up of the Precondition.
 ..   2. Run the steps in order and compare the observation with the expected result.
 ..   3. Set :verification_result: to passed or failed, fill the Execution record.
-..   4. A failed test case: add the observation to the Remark and report it to the user as a ticket.
+..   4. A failed test case: add the observation to the Remark and report it to the user as a change request.
 ..   5. After a change of software or requirement, set :verification_result: back to not_run and run again.
 
 These tests verify that the integrated software fulfils the software requirements of ``1_requirement``.

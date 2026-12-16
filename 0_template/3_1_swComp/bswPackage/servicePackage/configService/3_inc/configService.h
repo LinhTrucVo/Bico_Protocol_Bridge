@@ -1,4 +1,4 @@
-// Public interface of the config service, included by the layer above.
+// Public interface of the config service, included by the components above.
 
 #ifndef BPB_CONFIGSERVICE_H
 #define BPB_CONFIGSERVICE_H

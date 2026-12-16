@@ -8,7 +8,6 @@ The Bico Protocol Bridge is an embedded software project that provides protocol 
 
 ```
 Bico_Protocol_Bridge/
-├── 0_ticket/                   # Change requests
 ├── 1_requirement/              # Feature requirements
 │   ├── SerialToAnalog/
 │   ├── SerialToDigital/

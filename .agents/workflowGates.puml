@@ -2,7 +2,7 @@
 title Ticket workflow with gates G1 - G5
 
 start
-:User gives ticket ""0_ticket/<id>.rst"" to LEADER;
+:User gives the ticket (change request) to LEADER;
 :LEADER creates branch ""ticket/<id>"";
 
 repeat
@@ -44,7 +44,6 @@ repeat while (G5: tests fail, coverage < 90 %\nor new Sphinx-Needs warnings?) is
 :LEADER commits ""G5 <id>: integrated"";
 
 :LEADER reports to the user;
-:LEADER asks whether to delete the ticket;
 stop
 
 @enduml

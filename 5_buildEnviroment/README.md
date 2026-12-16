@@ -9,6 +9,8 @@ Append `--clean` to either command to remove its existing container before the s
 | Documentation (Sphinx, Sphinx-Needs, PlantUML) | `5_buildEnviroment/docGen/docGen.sh` | `_build/docGen` |
 | Unit and integration tests with coverage (GoogleTest, fff, nlohmann/json) | `5_buildEnviroment/unitTestBuild/unitTestBuild.sh` | `_build/unitTestBuild` |
 
+Pass criteria: the documentation build adds no new Sphinx-Needs warnings; no unit or integration test fails and the coverage is over 90 %.
+
 | Path | Content |
 |---|---|
 | `docGen/conf.py`, `docGen/aspice_config.py` | Sphinx configuration, ASPICE need types, links and checks |

@@ -4,7 +4,9 @@ Agent Workflow
 .. What is this document:
 .. How a ticket is processed by the AI agent team, from the change request to the integrated software.
 
-A ticket is processed by five custom agents defined in ``.github/agents/``, ``.claude/agents``,... or any other agent directories. 
+A ticket is processed by five custom agents. Their platform-independent definitions are in ``.agents/agentsConfig/``;
+each agent platform (GitHub Copilot: ``.github/agents/``) has a thin wrapper that only
+holds the platform settings and points to the definition. 
 Each agent follows the project rules in ``AGENTS.md`` and the step instructions in ``.agents/instruction/``.
 Agents work only above the HAL and never read or write a hardware workspace (``7_x_*``).
 
@@ -162,6 +164,7 @@ Rules:
 - **Shared files:** LEADER grants a shared file to one running agent only. An agent that needs another shared file returns a request.
 - **Interface change after G3:** CODER or the test writer stops and returns a request. LEADER sends DESIGNER a design fix and repeats G3.
 - **Builds:** INTEGRATOR runs the scripts from the repository root, with ``bash <script>`` on Linux and ``wsl bash <script>`` on Windows.
+- **Change rule:** when an artefact changes, update the linked downstream artefacts (architecture, design, code, tests) in the same task.
 
 Traceability
 ************
@@ -213,8 +216,7 @@ Traceability
 How to start
 ************
 
-#. Write the ticket ``0_ticket/<yymmdd>_<hhmmss>.rst`` using ``0_ticket/ticket_template.rst``.
 #. In VS Code Chat, select the agent **LEADER** in the agent picker.
-#. Type, for example, ``Process ticket 0_ticket/261031_101500.rst``.
+#. Describe the ticket (change request) in the chat: title, description and expected result, for example ``Process ticket: <title>, <description>, <expected result>``.
 #. Approve the requirements when LEADER asks (G1) and answer open questions.
-#. At the end, LEADER reports the result and asks whether to delete the ticket.
+#. At the end, LEADER reports the result.

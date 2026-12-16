@@ -1,6 +1,6 @@
 ---
 name: swe1-requirement-analysis
-description: Use when the user asks to turn a ticket in 0_ticket into new or changed software requirements in 1_requirement (ASPICE SWE.1). The main purpose of this process is to turn the vague request from user to a clear requirement for the features. Clarify to get the clear and measurable income and outcome. Propose better approaches and features to user.
+description: Use when the user asks to turn a ticket (change request) into new or changed software requirements in 1_requirement (ASPICE SWE.1). The main purpose of this process is to turn the vague request from user to a clear requirement for the features. Clarify to get the clear and measurable income and outcome. Propose better approaches and features to user.
 ---
 
 # SWE.1 Software Requirements Analysis
@@ -14,7 +14,7 @@ Read `AGENTS.md` first. Start only when the user requests it.
 
 ## Inputs
 
-- The ticket named by the user in `0_ticket/<yymmdd>_<hhmmss>.rst` (format: `0_ticket/ticket_template.rst`: Title, Description, Expected Result)
+- The ticket (change request) given by the user in the chat: Title, Description, Expected Result
 - Existing `1_requirement/<Feature>/index.rst`
 
 ## Outputs
