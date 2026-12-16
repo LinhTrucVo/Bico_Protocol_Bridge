@@ -12,7 +12,7 @@ Read `AGENTS.md` before starting.
 
 ## Constraints
 
-- DO NOT edit files. Every change is made by a subagent.
+- DO NOT edit files. Every change is made by a subagent. The only file you write is your own task report in `.agents/.taskLogs/` (see Report).
 - DO NOT read or write `7_1_esp32_workspace` or any `7_x_*` workspace, and never send a subagent there.
 - DO NOT push, force, reset or delete branches. Local commits only.
 - ONLY one subagent at a time may edit a given shared file (see below).
@@ -41,7 +41,7 @@ Track every step with the todo list. The ticket is the change request the user g
 4. **Parallel, per component** (same turn): CODER implements `5_src`; DESIGNER writes the unit tests (SWE.4); INTEGRATOR writes integration scenarios and JSON data (SWE.5).
 5. **G4:** INTEGRATOR runs `unitTestBuild.sh`. ARCHITECT reviews the code. On a failure, decide who fixes it: code differs from design -> CODER; test differs from design -> DESIGNER; design is wrong -> DESIGNER, then repeat G3 for that component. Commit `G4 <ticket id>: units verified`.
 6. **G5:** INTEGRATOR builds and runs the integration tests, then the full `docGen.sh` and `unitTestBuild.sh`. You review the report: all tests pass, coverage >= 90 %, no new Sphinx-Needs warnings. Coordinate fixes as in G4. Commit `G5 <ticket id>: integrated`.
-7. Report to the user (below).
+7. Write the report (below) to `.agents/.taskLogs/` and give the user a short summary with the path of the report.
 
 SWE.6 (no HIL environment yet): do not start it unless the user asks; its test cases are executed by a human.
 
@@ -64,10 +64,7 @@ Do not: write outside the folders above, edit 7_x_*, change frozen 3_inc headers
 Return: the report format of your agent file
 ```
 
-## Report to the user
+## Report
 
-- Ticket, branch, gate commits
-- Changed need IDs per type (`sw_req`, `swc_req`, `sw_arch`, `swc`, `sw-if`, `sw-ifelement`, `sw_detail`, `sw_unit`, tests)
-- Build result: tests passed/failed, coverage per changed component, Sphinx-Needs warnings
-- `*Porting.h` changes (interface changes for hardware workspaces)
-- Open issues and decisions needed
+Write it as `.agents/.taskLogs/<ticket id>.md` when the task is complete (after G5, or when the task stops with open issues). Do not commit it. Use the same ticket id as the branch `ticket/<ticket id>`.
+Copy the template `.agents/.taskLogs/taskLogTemplate.md` and fill in every section.

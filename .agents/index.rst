@@ -68,7 +68,7 @@ Agent team
      - Reviews
    * - LEADER
      - Coordination
-     - Nothing (delegates every change). Local git commits per gate.
+     - Nothing (delegates every change), except its own report ``.agents/.taskLogs/<ticket id>.md``. Local git commits per gate.
      - Build results (G5)
    * - ARCHITECT
      - SWE.1, SWE.2
@@ -219,4 +219,4 @@ How to start
 #. In VS Code Chat, select the agent **LEADER** in the agent picker.
 #. Describe the ticket (change request) in the chat: title, description and expected result, for example ``Process ticket: <title>, <description>, <expected result>``.
 #. Approve the requirements when LEADER asks (G1) and answer open questions.
-#. At the end, LEADER reports the result.
+#. At the end, LEADER writes its report to ``.agents/.taskLogs/<ticket id>.md`` and summarizes it to you.

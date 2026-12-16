@@ -43,7 +43,8 @@ repeat
 repeat while (G5: tests fail, coverage < 90 %\nor new Sphinx-Needs warnings?) is (yes, LEADER assigns fix) not (no)
 :LEADER commits ""G5 <id>: integrated"";
 
-:LEADER reports to the user;
+:LEADER writes the report to .agents/.taskLogs/<id>.md
+and summarizes it to the user;
 stop
 
 @enduml
