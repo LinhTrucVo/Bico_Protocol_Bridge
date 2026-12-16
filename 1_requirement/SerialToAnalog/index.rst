@@ -100,7 +100,7 @@ Requirements
    :verification_method: test
    :verification_criteria: Issuing a channel range query command returns the channel's nominal full-scale input voltage in millivolts (mV) and maximum raw count (2^N - 1) matching the active resolution and attenuation/range setting; on platforms supporting programmable input attenuation, changing the range updates the reported full-scale voltage accordingly.
 
-   The system shall provide a serial command to query each analog channel's nominal full-scale input voltage (in mV) and maximum raw ADC count—and optionally select input attenuation where supported by the target platform—enabling host-side conversion from raw counts to engineering voltage units.
+   The system shall provide a serial command to query each analog channel's nominal full-scale input voltage (in mV) and maximum raw ADC count—and optionally select input attenuation where supported by the target platform—enabling, so that the host-side can perform conversion from raw counts to engineering voltage units.
 
 .. sw_req:: ADC configuration read-back and factory reset
    :id: SWREQ_ANALOG_010

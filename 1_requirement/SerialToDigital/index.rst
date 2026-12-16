@@ -23,7 +23,7 @@ Supported functions include:
 
 - Digital I/O pin configuration (direction: input, push-pull output, open-drain output; internal bias: none, pull-up, pull-down; optional initial output level).
 - Digital output state write (HIGH/LOW), single-command output toggle, and digital input state read.
-- Digital input edge-change event notification (rising, falling, or both edges) with configurable debounce.
+- Digital input read pin state and edge-change event notification (rising, falling, or both edges) with configurable debounce.
 - PWM output configuration (10 Hz to 50 kHz baseline, 0.0% to 100.0% duty cycle, >= 8-bit effective resolution) and glitch-free runtime updates.
 - Active configuration read-back (including available pin and PWM channel counts), non-volatile persistence with safe high-impedance defaults, and factory reset.
 
